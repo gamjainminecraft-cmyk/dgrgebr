@@ -3,8 +3,8 @@ name: Build AutoJR
 on:
   push:
     branches:
-      - '**'  # Triggers on pushes to any branch
-  workflow_dispatch: # Allows you to manually trigger it from the Actions tab
+      - '**'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -32,15 +32,3 @@ jobs:
         with:
           name: AutoJR-Release-Jar
           path: AutoJR/build/libs/*.jar
-```[cite: 1]
-
----
-
-### 🚀 How to Apply & Test
-
-1. **Move/Create Folders:** Ensure your `.github` directory is at the exact root level of your Git repository.
-2. **Commit and Push:** Push these changes to your repository. 
-   ```bash
-   git add .
-   git commit -m "Rewrite and fix GitHub Actions workflow"
-   git push
