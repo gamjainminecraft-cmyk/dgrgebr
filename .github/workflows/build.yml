@@ -2,42 +2,45 @@ name: Build AutoJR
 
 on:
   push:
-    branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
+    branches:
+      - '**'  # Triggers on pushes to any branch
+  workflow_dispatch: # Allows you to manually trigger it from the Actions tab
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Set up JDK 8
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '8'
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
 
-    - name: Grant execute permission for Gradle wrapper
-      run: chmod +x AutoJR/gradlew
+      - name: Grant execute permission for Gradle wrapper
+        run: chmod +x AutoJR/gradlew
 
-    - name: Build Project with Gradle
-      working-directory: ./AutoJR
-      run: ./gradlew build
+      - name: Build Project
+        working-directory: ./AutoJR
+        run: ./gradlew build
 
-    - name: Upload Build Artifacts
-      uses: actions/upload-artifact@v4
-      with:
-      name: AutoJR-jar
-        path: AutoJR/build/libs/*.jar
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoJR-Release-Jar
+          path: AutoJR/build/libs/*.jar
 ```[cite: 1]
 
 ---
 
-### Key Features of this Workflow:
-* **Automatic Checkout & Setup:** Automatically fetches your repository code and provisions Java 8, which is required for compiling standard Java/Gradle Minecraft mods[cite: 1].
-* **Gradle Wrapper Permissions:** Ensures the `gradlew` script has execution rights on Linux runners (`chmod +x`)[cite: 1].
-* **Working Directory Isolation:** Automatically scopes the Gradle build execution inside the `AutoJR/` folder where your `build.gradle` and wrapper files reside[cite: 1].
-* **Artifact Storage:** Automatically packs and saves your compiled `.jar` files as downloadable build artifacts once the workflow completes successfully.
+### 🚀 How to Apply & Test
+
+1. **Move/Create Folders:** Ensure your `.github` directory is at the exact root level of your Git repository.
+2. **Commit and Push:** Push these changes to your repository. 
+   ```bash
+   git add .
+   git commit -m "Rewrite and fix GitHub Actions workflow"
+   git push
